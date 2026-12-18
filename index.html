@@ -41,6 +41,15 @@ footer{background:var(--bosque);color:#fff;padding:30px 0 104px;font-size:15px}
 .visor{grid-template-columns:1.9fr 1fr;padding:34px;gap:36px;align-items:center}.visor p{font-size:21px}.temas{grid-template-columns:repeat(5,1fr)}.porque .w{display:grid;grid-template-columns:1fr 1.35fr;gap:60px}.porque dl{margin-top:0}.porque dl div:first-child{border-top:0;padding-top:0}.extras{grid-template-columns:1fr 1fr;gap:34px}.extras article{grid-template-columns:140px 1fr}.caja{grid-template-columns:1fr 1.2fr;align-items:center}.caja>img{width:330px}.faq .w{max-width:800px}.barra{display:none}footer{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* Pixel de Meta: en Europa solo carga si la persona acepta */
+function pixel(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1204376855258226');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Campamento Listo',value:9.90,currency:'USD'})}
+let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+const EU=/^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik)|Africa\/Ceuta)/.test(tz);
+let ok=null;try{ok=localStorage.getItem('cookies')}catch(e){}
+if(!EU||ok==='si')pixel();
+</script>
 </head>
 <body>
 <header class="hero"><div class="w"><div class="txt">
@@ -104,7 +113,8 @@ footer{background:var(--bosque);color:#fff;padding:30px 0 104px;font-size:15px}
 <details><summary>¿Y si no es lo que esperaba?</summary><p>Pide la devolución dentro de los 7 días siguientes a la compra y te regresamos el dinero.</p></details>
 </div></section>
 
-<footer><div class="w">Campamento Listo. Este sitio no pertenece a Facebook ni a Meta.</div></footer>
+<footer><div class="w">Campamento Listo. Este sitio no pertenece a Facebook ni a Meta.<br>Privacidad: usamos el píxel de Meta, que guarda cookies, para saber si nuestros anuncios funcionan. El pago lo procesa Cakto; aquí no vemos los datos de tu tarjeta.</div></footer>
+<div id="ck" hidden style="position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:auto;background:#fff;color:#1b2b22;border-radius:14px;box-shadow:0 8px 30px #0005;padding:14px 16px;z-index:99;font-size:15px;line-height:1.4">¿Nos permites usar cookies de Meta para medir nuestros anuncios?<div style="display:flex;gap:10px;margin-top:10px"><button type="button" data-c="no" style="flex:1;padding:10px;border:1px solid #1b4332;border-radius:10px;background:#fff;color:#1b4332;font:inherit">No, gracias</button><button type="button" data-c="si" style="flex:1;padding:10px;border:1px solid #1b4332;border-radius:10px;background:#fff;color:#1b4332;font:inherit">Acepto</button></div></div>
 <div class="barra" id="barra"><a class="btn" href="#oferta">Quiero los 100 juegos, US$9.90</a></div>
 <script>
 const CHECKOUT='https://pay.cakto.com.br/332xs74_1496786';
@@ -116,5 +126,7 @@ if(CHECKOUT){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forE
 const ba=document.getElementById('barra');let h=true,o=false;const pon=()=>ba.classList.toggle('on',!h&&!o);
 new IntersectionObserver(e=>{h=e[0].isIntersecting;pon()}).observe(document.querySelector('.hero'));
 new IntersectionObserver(e=>{o=e[0].isIntersecting;pon()}).observe(document.getElementById('oferta'));
+const ck=document.getElementById('ck');if(EU&&!ok)ck.hidden=false;
+ck.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('cookies',b.dataset.c)}catch(e){}ck.hidden=true;if(b.dataset.c==='si')pixel()});
 </script>
 </body></html>
