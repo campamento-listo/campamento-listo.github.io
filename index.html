@@ -64,7 +64,7 @@ if(!EU||ok==='si')pixel();
 <div class="marca">Campamento Listo</div>
 <h1>100 juegos cristianos para tu campamento de jóvenes</h1>
 <p>Elige uno, lee tres pasos y empieza a jugar. Cada juego termina con un pasaje de la Biblia y una pregunta para conversar.</p>
-<a class="btn" href="#oferta">Quiero los 100 juegos</a>
+<a class="btn pagar" href="https://pay.cakto.com.br/332xs74_1496786">Quiero los 100 juegos</a>
 <small>US$9.90, pago único. PDF en español.</small>
 </div></div><div class="foto"><img src="img/fogata.webp" width="1024" height="1536" alt="Grupo de jóvenes riendo alrededor de una fogata en un campamento"></div></header>
 
@@ -107,7 +107,7 @@ if(!EU||ok==='si')pixel();
 <h2>Llega con todo listo</h2>
 <ul><li>Libro con 100 juegos, 75 páginas</li><li>Programas de 3 días y de un día</li><li>60 tarjetas y 30 preguntas para imprimir</li><li>Listas de seguridad, material y puntos</li></ul>
 <div class="precio"><span>US$</span>9.90</div><p class="nota">Un solo pago. Pagas en tu moneda; en algunos países se suma el IVA.</p>
-<a class="btn" id="pagar" href="#oferta">Comprar ahora</a>
+<a class="btn pagar" href="https://pay.cakto.com.br/332xs74_1496786">Comprar ahora</a>
 <small>Recibes el acceso en tu correo cuando se aprueba el pago. Tienes 7 días de garantía.</small>
 </div></div></section>
 
@@ -123,14 +123,14 @@ if(!EU||ok==='si')pixel();
 
 <footer><div class="w"><p style="margin-bottom:14px">Ejemplos de juegos del libro: <a style="color:#fff" href="/juegos-para-campamentos-cristianos/">juegos para campamentos cristianos</a>, <a style="color:#fff" href="/juegos-nocturnos-para-campamentos/">juegos nocturnos para campamentos</a>, <a style="color:#fff" href="/rompehielos-para-jovenes-cristianos/">rompehielos para jóvenes cristianos</a>, <a style="color:#fff" href="/juegos-para-jovenes-cristianos-sin-materiales/">juegos para jóvenes cristianos sin materiales</a>.</p>Campamento Listo. Este sitio no pertenece a Facebook ni a Meta.<br>Privacidad: usamos el píxel de Meta, que guarda cookies, para saber si nuestros anuncios funcionan. El pago lo procesa Cakto; aquí no vemos los datos de tu tarjeta.</div></footer>
 <div id="ck" hidden style="position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:auto;background:#fff;color:#1b2b22;border-radius:14px;box-shadow:0 8px 30px #0005;padding:14px 16px;z-index:99;font-size:15px;line-height:1.4">¿Nos permites usar cookies de Meta para medir nuestros anuncios?<div style="display:flex;gap:10px;margin-top:10px"><button type="button" data-c="no" style="flex:1;padding:10px;border:1px solid #1b4332;border-radius:10px;background:#fff;color:#1b4332;font:inherit">No, gracias</button><button type="button" data-c="si" style="flex:1;padding:10px;border:1px solid #1b4332;border-radius:10px;background:#fff;color:#1b4332;font:inherit">Acepto</button></div></div>
-<div class="barra" id="barra"><a class="btn" href="#oferta">Quiero los 100 juegos, US$9.90</a></div>
+<div class="barra" id="barra"><a class="btn pagar" href="https://pay.cakto.com.br/332xs74_1496786">Quiero los 100 juegos, US$9.90</a></div>
 <script>
 const CHECKOUT='https://pay.cakto.com.br/332xs74_1496786';
 const V=[['Está lloviendo','j_lluvia','Día de lluvia tiene 10 juegos bajo techo. Este suena de verdad a tormenta y no usa nada.'],['Es de noche','j_noche','Un líder gira la luz, los demás avanzan sin ser vistos. Solo necesitas una linterna.'],['Hace calor','j_calor','Agua, risas y una pregunta bíblica de por medio.'],['No se conocen','j_hielo','Diez minutos, nada de material y todos hablando con todos.'],['Quiero unir al grupo','j_equipo','La lona se dobla cada minuto. O se ayudan, o alguien pisa el césped.']];
 const ch=document.getElementById('chips'),vi=document.getElementById('vi'),vt=document.getElementById('vt');
 function ver(i){vi.src='img/'+V[i][1]+'.webp';vi.alt='Juego del libro: '+V[i][0];vt.textContent=V[i][2];[...ch.children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
 V.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v[0];b.onclick=()=>ver(i);ch.append(b)});ver(0);
-if(CHECKOUT){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));document.getElementById('pagar').href=u}
+if(CHECKOUT){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));document.querySelectorAll('.pagar').forEach(a=>a.href=u)}
 const ba=document.getElementById('barra');let h=true,o=false;const pon=()=>ba.classList.toggle('on',!h&&!o);
 new IntersectionObserver(e=>{h=e[0].isIntersecting;pon()}).observe(document.querySelector('.hero'));
 new IntersectionObserver(e=>{o=e[0].isIntersecting;pon()}).observe(document.getElementById('oferta'));
